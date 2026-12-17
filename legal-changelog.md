@@ -20,10 +20,14 @@ DOM or the source and must be updated in the same commit as any text change.
 2. Update `data-legal-version` on every page you edited, and the static fallback date inside the
    same `<time>` element, to the publication date.
 3. Add a row to the table below: date, pages, clauses, what changed, why, approver, commit.
-4. Commit on its own, using `policy: <summary> (YYYY-MM-DD)`. Do not mix policy edits with
+4. Run `bash scripts/check-policy-copy.sh` before committing. The deploy workflow runs the same
+   script against the staged bundle and blocks publication on any failure. If a published fact
+   (address, email, phone, legal name) changes, update the expected value at the top of that
+   script in the same commit.
+5. Commit on its own, using `policy: <summary> (YYYY-MM-DD)`. Do not mix policy edits with
    unrelated code, so `git log -- <file>` stays readable.
-5. Leave `sitemap.xml` `<lastmod>` alone unless the text actually changed.
-6. If the change is **material** — a new purpose, a new category of recipient, a new retention
+6. Leave `sitemap.xml` `<lastmod>` alone unless the text actually changed.
+7. If the change is **material** — a new purpose, a new category of recipient, a new retention
    period, a new data type — treat it as a fresh consent event: update the consent banner copy,
    re-prompt visitors, and record the date the new consent flow went live here.
 
@@ -47,11 +51,16 @@ leave the static date in place.
 | Published | Pages | Clauses | Change | Approved by | Commit |
 | --- | --- | --- | --- | --- | --- |
 | 2026-12-17 | Privacy, Terms, Cookies, Refund, Delete account | All | Rebuilt the Privacy Policy and Terms of Use on a DPDP Act 2023 / DPDP Rules 2025 structure with SURGE as the contracting party; added the account-deletion page; added retention table values (enquiries 24 months, analytics 14 months, logs 12 months); published the Grievance Officer as a role; removed draft-review banners and internal review notes | Business owner (Kombai session, 17 Dec 2026) | `b7f582f` and the commit that carries this row |
+| 2026-12-17 | Privacy, Terms, Cookies, Refund, Delete account, Contact | Privacy §1, §11.1; Terms §1.1, §17.2; Cookie “Changes and questions”; Refund “Contact”; contact card; shared footer on all six pages | Published the registered office supplied by the owner — “Amulya, 5th B Cross, Maruthi Nagar, Tumkur 572102, Karnataka, India” — including in the DPDP grievance notice, and replaced the contact-page statement that no address was supplied. Not a material change: no new purpose, recipient or retention period, so no fresh consent prompt. Same-day revision, version unchanged at 2026-12-17 | Business owner (Kombai session, 17 Dec 2026) | the commit that carries this row (with `scripts/check-policy-copy.sh`) |
 
 ## Known gaps carried in the current version
 
-- The grievance address is city-level only (Tumakuru, Karnataka). A full registered office
-  address is normally expected in a DPDP grievance notice.
+- The registered office is published as the owner supplied it on 17 December 2026: “Amulya,
+  5th B Cross, Maruthi Nagar, Tumkur 572102, Karnataka, India”. The spelling “Tumkur” follows
+  that instruction rather than the “Tumakuru” used elsewhere on the site, so reconcile it with
+  the incorporation certificate before quoting it in a dispute.
+- The address, email, phone and legal name are also declared in
+  `scripts/check-policy-copy.sh`, which fails the deploy if a page drifts from them.
 - The mailbox and telephony providers are described by role, not by company name.
 - The Terms of Use and Privacy Policy have not been reviewed by external Indian counsel in this
   workspace. Owner approval was recorded in chat; the documents are published on that basis.

@@ -6,12 +6,13 @@ Static responsive site for **SURGE Energy Pvt. Ltd.** The public homepage is `in
 
 - `/` — homepage
 - `/contact` — contact/support enquiry handoff
-- `/privacy-policy` — privacy policy draft
-- `/terms-and-conditions` — terms draft
-- `/cookie-policy` — cookie and consent information draft
-- `/refund-cancellation-policy` — refund/cancellation policy draft
+- `/privacy-policy` — privacy policy
+- `/terms-and-conditions` — terms of use
+- `/cookie-policy` — cookie and consent information
+- `/refund-cancellation-policy` — refund/cancellation policy
+- `/app-account-delete` — account and data deletion requests
 
-All policy pages remain visible in the shared site footer. They are draft content and must be reviewed and approved by qualified Indian counsel before production publication.
+All policy pages remain visible in the shared site footer. The wording is published: it was approved by the business owner in chat and has not been reviewed by external Indian counsel.
 
 ## Brand facts supplied for the current release
 
@@ -20,7 +21,24 @@ All policy pages remain visible in the shared site footer. They are draft conten
 - Official support: **support@surgecharging.com / +91 9110605621**
 - Site: **https://www.surgecharging.com/**
 - Current product facts supplied for the public site: **120 kW DC fast charging / dual CCS2 / Tumakuru, Karnataka**
-- No registered office address was supplied. Do not invent one or present the service location as the registered office.
+- Registered office: **Amulya, 5th B Cross, Maruthi Nagar, Tumkur 572102, Karnataka, India** (supplied by the owner; reconcile the spelling with the incorporation certificate). Do not present the Tumakuru charging destination as the registered office.
+
+## Policy copy gate
+
+`scripts/check-policy-copy.sh` blocks the Cloudflare Pages deploy when placeholder text, a wrong
+entity or an unverified claim reaches the bundle, and when a required legal fact is missing, stale
+or inconsistent across the policy pages. The workflow runs it after assembly and before deploy, so
+it inspects exactly the bytes Cloudflare receives.
+
+```bash
+bash scripts/check-policy-copy.sh                 # repository sources
+bash scripts/check-policy-copy.sh <publish-dir>   # sources + staged bundle, as CI does
+```
+
+The expected address, email, phone and legal name are declared at the top of the script, so
+changing one of those facts means changing it there too. The five policy pages must share one
+`data-legal-version`, that version must match each page's visible date, and it must appear in
+`legal-changelog.md`.
 
 ## Local preview
 

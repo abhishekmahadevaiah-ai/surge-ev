@@ -34,7 +34,16 @@ jobs:
           test ! -e "$publish_dir/PRE-PUBLISH-AUDIT.md"
           test ! -e "$publish_dir/audits"
           test ! -e "$publish_dir/README.md"
+          test ! -e "$publish_dir/legal-changelog.md"
+          test ! -e "$publish_dir/scripts"
           test ! -e "$publish_dir/index-legacy-20260927.html"
+
+      # Blocks the deploy when placeholder text, a wrong entity or an unverified
+      # claim reaches the staged bundle, or when a required legal fact is missing
+      # or out of date. Runs after assembly so it inspects exactly what ships.
+      - name: Check policy copy
+        shell: bash
+        run: bash scripts/check-policy-copy.sh "${RUNNER_TEMP}/surge-pages"
 
       - name: Deploy to Cloudflare Pages
         uses: cloudflare/wrangler-action@v3

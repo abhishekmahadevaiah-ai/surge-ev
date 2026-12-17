@@ -1,5 +1,8 @@
 // Public brand and support configuration supplied by SURGE.
-// Do not add a registered address or unverified operating details here.
+// The registered office is published as static copy on the policy pages and in
+// their shared footer, not here, so the legal text survives without JavaScript.
+// scripts/check-policy-copy.sh verifies the address, email, phone and version.
+// Do not add unverified operating details here.
 window.SURGE_SITE_CONFIG = Object.freeze({
   legalName: 'SURGE Energy Pvt. Ltd.',
   brand: 'SURGE',
