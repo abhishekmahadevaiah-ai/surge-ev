@@ -40,7 +40,28 @@ bash scripts/check-policy-copy.sh <publish-dir>   # sources + staged bundle, as 
 The expected address, email, phone and legal name are declared at the top of the script, so
 changing one of those facts means changing it there too. The five policy pages must share one
 `data-legal-version`, that version must match each page's visible date, and it must appear in
-`legal-changelog.md`.
+`legal-changelog.md`. The gate also requires the CSP reporting endpoint and its headers, and it
+fails on any inline `style=` attribute, because `style-src` without `'unsafe-inline'` blocks them.
+
+## Security reporting
+
+`/api/csp-report` is a Cloudflare Pages Function ([functions/api/csp-report.js](./functions/api/csp-report.js))
+that receives Content-Security-Policy violation reports. It accepts `POST` with
+`application/csp-report` or `application/reports+json` only, refuses bodies over 8 KB, strips query
+strings, and writes one line to the Pages log — no storage, no cookie, no third party.
+`_routes.json` keeps Functions off every other path, so the rest of the site stays static.
+
+```bash
+npx wrangler pages deployment tail --project-name=surge-ev
+```
+
+Expected statuses: `204` accepted, `405` wrong method, `415` wrong content type, `413` oversized,
+`400` unparseable.
+
+Two Cloudflare dashboard features inject into the deployed HTML and should stay off: Web Analytics
+RUM (`static.cloudflareinsights.com`, blocked by our CSP and therefore only generating violations)
+and Email Address Obfuscation (`/cdn-cgi/l/email-protection`, which breaks `mailto:` links when
+JavaScript is unavailable and makes production diverge from this repository).
 
 ## Local preview
 

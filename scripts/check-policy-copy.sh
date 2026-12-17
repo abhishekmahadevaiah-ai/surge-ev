@@ -188,6 +188,31 @@ for legacy in "${LEGACY_REMOVED[@]}"; do
   fi
 done
 
+# ------------------------------- 2c. CSP reporting and markup/CSP agreement
+[ -f "$ROOT/functions/api/csp-report.js" ] || fail "functions/api/csp-report.js is missing"
+[ -f "$ROOT/_routes.json" ] || fail "_routes.json (Pages Functions allowlist) is missing"
+grep -qF -- 'report-to csp-endpoint' "$ROOT/_headers" ||
+  fail "_headers does not enable 'report-to csp-endpoint'"
+grep -qF -- 'Reporting-Endpoints: csp-endpoint=' "$ROOT/_headers" ||
+  fail "_headers does not declare Reporting-Endpoints"
+grep -qF -- '/api/csp-report' "$ROOT/_headers" ||
+  fail "_headers has no csp-report endpoint"
+grep -qF -- 'Disallow: /api/' "$ROOT/robots.txt" || fail "robots.txt does not disallow /api/"
+grep -qF -- 'cp -R functions "$publish_dir/functions"' "$ROOT/.github/workflows/deploy.yml" ||
+  fail "deploy.yml does not copy functions/ into the bundle"
+grep -qF -- 'cp _routes.json "$publish_dir/_routes.json"' "$ROOT/.github/workflows/deploy.yml" ||
+  fail "deploy.yml does not copy _routes.json into the bundle"
+grep -qF -- 'test -f "$publish_dir/functions/api/csp-report.js"' "$ROOT/.github/workflows/deploy.yml" ||
+  fail "deploy.yml does not assert the csp-report function is staged"
+
+# style-src has no 'unsafe-inline', so an inline style attribute is ignored by
+# the browser. Keep the markup honest instead of shipping dead attributes.
+for file in "${PUBLISHED_SOURCES[@]}"; do
+  if grep -qF -- 'style="' "$ROOT/$file" 2>/dev/null; then
+    fail "$file: inline style attribute, blocked by CSP style-src"
+  fi
+done
+
 if [ "$failures" -eq 0 ]; then
   ok "required facts, version '${version:-none}', routes, share card and legacy removals"
 fi
