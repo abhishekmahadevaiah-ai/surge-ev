@@ -59,6 +59,42 @@
   color: var(--surge-ink);
 }
 
+:root[data-theme='dark'] .legal-table-wrap {
+  border-color: var(--surge-line);
+}
+
+:root[data-theme='dark'] .legal-table th,
+:root[data-theme='dark'] .legal-table td {
+  border-bottom-color: var(--surge-line);
+  color: var(--surge-text);
+}
+
+:root[data-theme='dark'] .legal-table thead th {
+  background: #0B1220;
+  color: var(--surge-ink);
+}
+
+:root[data-theme='dark'] .legal-table tbody th {
+  color: var(--surge-ink);
+}
+
+:root[data-theme='dark'] .legal-toc {
+  border-color: var(--surge-line);
+}
+
+:root[data-theme='dark'] .legal-toc a,
+:root[data-theme='dark'] .legal-toc li {
+  color: var(--surge-text);
+}
+
+:root[data-theme='dark'] .legal-toc a:hover {
+  color: var(--surge-blue);
+}
+
+:root[data-theme='dark'] .legal-toc-title {
+  color: var(--surge-muted);
+}
+
 :root[data-theme='dark'] .legal-button {
   border-color: var(--surge-blue);
   background: var(--surge-blue);

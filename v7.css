@@ -1315,6 +1315,11 @@ a:focus-visible,
   .footer-grid { gap: 24px 14px; }
 }
 
+@media (max-width: 300px) {
+  .brand-tagline { display: none; }
+  .nav-shell { gap: 6px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .gallery-track { scroll-behavior: auto; }

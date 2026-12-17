@@ -17,8 +17,8 @@
 *::before,
 *::after { box-sizing: border-box; }
 
-html { min-width: 320px; background: var(--surge-paper); color-scheme: light; scroll-behavior: smooth; }
-body { min-width: 320px; margin: 0; background: var(--surge-paper); color: var(--surge-ink); font-family: var(--surge-font-body); -webkit-font-smoothing: antialiased; }
+html { background: var(--surge-paper); color-scheme: light; scroll-behavior: smooth; }
+body { margin: 0; background: var(--surge-paper); color: var(--surge-ink); font-family: var(--surge-font-body); -webkit-font-smoothing: antialiased; }
 a { color: var(--surge-blue); text-underline-offset: .18em; }
 a:hover { color: #1D4ED8; }
 button, input, select, textarea { font: inherit; }
@@ -49,6 +49,39 @@ button, input, select, textarea { font: inherit; }
 .legal-section p { margin: .65rem 0; }
 .legal-section ul, .legal-section ol { padding-left: 1.35rem; }
 .legal-section li + li { margin-top: .5rem; }
+.legal-toc {
+  max-width: 47rem; border: 1px solid var(--surge-line); margin: 2rem 0 0; padding: 1.1rem 1.2rem 1.25rem;
+}
+.legal-toc-title {
+  margin: 0 0 .75rem; color: var(--surge-muted); font: .7rem/1.5 var(--surge-font-mono);
+  letter-spacing: .14em; text-transform: uppercase;
+}
+.legal-toc ol {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .35rem 1.6rem;
+  margin: 0; padding-left: 1.3rem; color: var(--surge-muted);
+}
+.legal-toc li { font-size: .9rem; line-height: 1.5; }
+.legal-toc a { color: var(--surge-ink); text-decoration: none; border-bottom: 1px solid transparent; }
+.legal-toc a:hover { color: var(--surge-blue); border-bottom-color: currentColor; }
+.legal-table-wrap {
+  overflow-x: auto; border: 1px solid var(--surge-line); margin: 1.1rem 0 1.4rem;
+  overscroll-behavior-inline: contain;
+}
+.legal-table { width: 100%; min-width: 34rem; border-collapse: collapse; text-align: left; }
+.legal-table caption {
+  padding: .85rem 1rem .15rem; color: var(--surge-muted);
+  font: .68rem/1.5 var(--surge-font-mono); letter-spacing: .1em; text-transform: uppercase; text-align: left;
+}
+.legal-table th, .legal-table td {
+  border-bottom: 1px solid var(--surge-line); padding: .8rem 1rem; vertical-align: top;
+  color: #334155; font-size: .9rem; line-height: 1.65;
+}
+.legal-table thead th {
+  background: #F8FAFC; color: var(--surge-ink); font: 600 .7rem/1.4 var(--surge-font-mono);
+  letter-spacing: .08em; text-transform: uppercase;
+}
+.legal-table tbody th { width: 34%; color: var(--surge-ink); font-weight: 600; font-size: .88rem; }
+.legal-table tbody tr:last-child th, .legal-table tbody tr:last-child td { border-bottom: 0; }
 .legal-section code { border: 1px solid var(--surge-line); border-radius: 4px; background: #F8FAFC; padding: .08em .3em; font-family: var(--surge-font-mono); font-size: .9em; }
 .legal-section address { color: #334155; font-style: normal; line-height: 1.8; }
 .legal-contact-card { border: 1px solid var(--surge-line); background: #F8FAFC; padding: 1rem 1.1rem; }
@@ -77,5 +110,28 @@ button, input, select, textarea { font: inherit; }
   .legal-nav { font-size: .72rem; gap: .5rem .8rem; }
   .legal-title { font-size: clamp(3.25rem, 16vw, 5rem); }
   .legal-footer-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .legal-toc ol { grid-template-columns: 1fr; }
+  .legal-table-wrap { overflow: visible; border: 0; }
+  .legal-table { min-width: 0; }
+  .legal-table caption { padding: 0 0 .6rem; }
+  .legal-table thead {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+  }
+  .legal-table tbody tr {
+    display: block; border: 1px solid var(--surge-line); margin-bottom: .7rem; padding: .85rem .95rem;
+  }
+  .legal-table tbody tr:last-child { margin-bottom: 0; }
+  .legal-table tbody th,
+  .legal-table tbody td {
+    display: block; width: auto; border: 0; padding: 0; font-size: .9rem;
+  }
+  .legal-table tbody th { margin-bottom: .45rem; }
+  .legal-table tbody td + td { margin-top: .6rem; }
+  .legal-table tbody td[data-label]::before {
+    content: attr(data-label); display: block; margin-bottom: .1rem;
+    color: var(--surge-muted); font: 600 .64rem/1.4 var(--surge-font-mono);
+    letter-spacing: .1em; text-transform: uppercase;
+  }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
