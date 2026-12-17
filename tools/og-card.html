@@ -1,0 +1,101 @@
+<!doctype html>
+<!--
+  Source for og-image.png. Not published: the Pages workflow copies an explicit
+  allowlist, so tools/ never ships. Render it with:
+    open http://127.0.0.1:8080/tools/og-card.html at 1200x630 and screenshot.
+  The PNG is the committed artefact; edit this file only to change it.
+-->
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Commissioner:wght@400;500;600;700&family=Share+Tech+Mono&display=swap">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1200px; height: 630px; }
+  body {
+    background: #FFFFFF;
+    color: #0F172A;
+    font-family: 'Commissioner', Arial, sans-serif;
+    overflow: hidden;
+    position: relative;
+    -webkit-font-smoothing: antialiased;
+  }
+  .grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(#0F172A 1px, transparent 1px),
+      linear-gradient(90deg, #0F172A 1px, transparent 1px);
+    background-size: 60px 60px;
+    opacity: .045;
+  }
+  .wave { position: absolute; right: 0; top: 96px; width: 432px; height: auto; overflow: hidden; }
+  .frame { position: absolute; inset: 22px; border: 1px solid #E5E7EB; }
+  .inner {
+    position: absolute; inset: 22px;
+    padding: 42px 52px 40px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .top { display: flex; justify-content: space-between; align-items: flex-start; }
+  .wordmark {
+    font-family: 'Bebas Neue', Impact, sans-serif;
+    font-size: 62px; line-height: .8; letter-spacing: .055em;
+    color: #2563EB;
+  }
+  .place {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 15px; letter-spacing: .22em; text-transform: uppercase;
+    color: #94A3B8; text-align: right; line-height: 1.75;
+    padding-top: 4px;
+  }
+  .place b { color: #475569; font-weight: 400; }
+  h1 {
+    font-family: 'Bebas Neue', Impact, sans-serif;
+    font-weight: 400; font-size: 128px; line-height: .845; letter-spacing: .004em;
+    margin-top: 4px;
+  }
+  h1 .accent { color: #2563EB; }
+  .facts { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; }
+  .fact-list { display: flex; }
+  .fact { border-top: 2px solid #0F172A; padding-top: 11px; margin-right: 40px; width: 196px; }
+  .fact:last-child { margin-right: 0; }
+  .fact span {
+    display: block; font-family: 'Share Tech Mono', monospace;
+    font-size: 13px; letter-spacing: .2em; text-transform: uppercase; color: #94A3B8;
+  }
+  .fact strong { display: block; font-size: 25px; font-weight: 600; letter-spacing: -.01em; margin-top: 7px; }
+  .site {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 18px; letter-spacing: .06em; color: #475569; white-space: nowrap;
+    padding-bottom: 3px;
+  }
+</style>
+</head>
+<body>
+  <div class="grid"></div>
+  <svg class="wave" viewBox="0 0 470 470" fill="none" aria-hidden="true">
+    <path d="M6 402C74 402 96 316 128 214C160 112 196 96 236 214C276 332 302 366 344 300C386 234 410 210 466 214" stroke="#BFDBFE" stroke-width="3"/>
+    <path d="M2 470C80 470 104 392 140 292C176 192 212 180 252 288C292 396 320 424 362 356C404 288 428 268 470 272" stroke="#2563EB" stroke-width="3"/>
+    <circle cx="236" cy="214" r="9" fill="#A78BFA"/>
+    <circle cx="140" cy="292" r="9" fill="#2563EB"/>
+    <circle cx="344" cy="300" r="9" fill="#A78BFA"/>
+  </svg>
+  <div class="frame"></div>
+  <div class="inner">
+    <div class="top">
+      <div class="wordmark">SURGE</div>
+      <div class="place"><b>Tumakuru / Karnataka</b><br>India / DC fast charging</div>
+    </div>
+    <h1>YOUR ELECTRIC<br><span class="accent">PIT STOP.</span></h1>
+    <div class="facts">
+      <div class="fact-list">
+        <div class="fact"><span>Output</span><strong>Up to 120 kW DC</strong></div>
+        <div class="fact"><span>Connectors</span><strong>Dual CCS2</strong></div>
+        <div class="fact"><span>Location</span><strong>Tumakuru, Karnataka</strong></div>
+      </div>
+      <div class="site">surgecharging.com</div>
+    </div>
+  </div>
+</body>
+</html>

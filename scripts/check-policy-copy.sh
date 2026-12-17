@@ -86,6 +86,7 @@ COPY_BANNED=(
   '\bwallet\b'
   '24/7'
   '180[[:space:]]*k'
+  'og-image\.svg'
 )
 # Wrong entity or contact details. Also scanned inside shipped JavaScript.
 IDENTITY_BANNED=(
@@ -93,6 +94,25 @@ IDENTITY_BANNED=(
   'surge electric pvt'
   'surge energy systems'
   'abhishek@surgecharging\.com'
+)
+# Files deleted from the repository on 17 December 2026. They carried the retired
+# 180 kW claim, a superseded company identity and an unconfigured form adapter.
+# They must not be restored.
+LEGACY_REMOVED=(
+  index-legacy-20260927.html
+  index-route-ledger-v2.html
+  index-v3.html
+  editorial-voltage.html
+  electric-racing.html
+  terminal-ops.html
+  v7.html
+  racing.css
+  racing-interactions.js
+  v3.css
+  v3-interactions.js
+  google-form-adapter.js
+  google-form-config.js
+  og-image.svg
 )
 
 # ------------------------------------------------- 1. required facts on each page
@@ -150,8 +170,26 @@ for route in "${POLICY_ROUTES[@]}"; do
     fail "deploy.yml publish allowlist does not include $route.html"
 done
 
+# ------------------------------------- 2b. share card and removed legacy files
+if [ ! -f "$ROOT/og-image.png" ]; then
+  fail "og-image.png (1200 x 630 social card) is missing"
+else
+  magic="$(od -An -tx1 -N4 "$ROOT/og-image.png" | tr -d ' \n')"
+  [ "$magic" = "89504e47" ] || fail "og-image.png is not a PNG file (magic bytes: $magic)"
+fi
+grep -qF 'og:image:width" content="1200"' "$ROOT/index.html" ||
+  fail "index.html does not declare og:image:width 1200"
+grep -qF 'og:image:height" content="630"' "$ROOT/index.html" ||
+  fail "index.html does not declare og:image:height 630"
+
+for legacy in "${LEGACY_REMOVED[@]}"; do
+  if [ -e "$ROOT/$legacy" ]; then
+    fail "removed legacy file is back: $legacy"
+  fi
+done
+
 if [ "$failures" -eq 0 ]; then
-  ok "required facts, version '${version:-none}' and published routes"
+  ok "required facts, version '${version:-none}', routes, share card and legacy removals"
 fi
 
 # ----------------------------------------------- 3. banned phrases in the content

@@ -24,7 +24,7 @@ jobs:
           publish_dir="${RUNNER_TEMP}/surge-pages"
           mkdir -p "$publish_dir"
           cp -R assets "$publish_dir/assets"
-          cp 404.html _headers _redirects analytics-config.js app-account-delete.html contact-form.js contact-topic-prefill.js contact.html cookie-policy.html favicon.svg index.html legal-dates.js legal.css map-embed.js og-image.svg privacy-policy.html refund-cancellation-policy.html robots.txt site-config.js site-enhancements.css site-enhancements.js site-theme.js sitemap.xml terms-and-conditions.html v7.css v7.js "$publish_dir/"
+          cp 404.html _headers _redirects analytics-config.js app-account-delete.html contact-form.js contact-topic-prefill.js contact.html cookie-policy.html favicon.svg index.html legal-dates.js legal.css map-embed.js og-image.png privacy-policy.html refund-cancellation-policy.html robots.txt site-config.js site-enhancements.css site-enhancements.js site-theme.js sitemap.xml terms-and-conditions.html v7.css v7.js "$publish_dir/"
           test -f "$publish_dir/index.html"
           test -f "$publish_dir/_headers"
           test -f "$publish_dir/_redirects"
@@ -36,7 +36,9 @@ jobs:
           test ! -e "$publish_dir/README.md"
           test ! -e "$publish_dir/legal-changelog.md"
           test ! -e "$publish_dir/scripts"
+          test ! -e "$publish_dir/tools"
           test ! -e "$publish_dir/index-legacy-20260927.html"
+          test -f "$publish_dir/og-image.png"
 
       # Blocks the deploy when placeholder text, a wrong entity or an unverified
       # claim reaches the staged bundle, or when a required legal fact is missing

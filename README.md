@@ -22,6 +22,8 @@ All policy pages remain visible in the shared site footer. The wording is publis
 - Site: **https://www.surgecharging.com/**
 - Current product facts supplied for the public site: **120 kW DC fast charging / dual CCS2 / Tumakuru, Karnataka**
 - Registered office: **Amulya, 5th B Cross, Maruthi Nagar, Tumkur 572102, Karnataka, India** (supplied by the owner; reconcile the spelling with the incorporation certificate). Do not present the Tumakuru charging destination as the registered office.
+- App status (owner statement, 17 December 2026): the SURGE app is listed on Google Play and the App Store as **coming soon**. It cannot be installed yet, so account deletion is handled by support. No store link is published.
+- Link previews use `og-image.png`, a 1200 × 630 PNG rendered from `tools/og-card.html`. Neither `tools/` nor `scripts/` is published.
 
 ## Policy copy gate
 
