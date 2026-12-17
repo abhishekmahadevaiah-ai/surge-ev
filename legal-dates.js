@@ -1,7 +1,11 @@
 // Fills every [data-legal-date] element with today’s date in en-IN long form.
-// The pages label this value “Last updated:”, at the business owner’s request, so the
-// stamp reflects the day the policy was served. The version text itself only changes
-// when the policy is edited — keep the published date in the page history if needed.
+// The pages label this value “Last updated:”, at the business owner’s request, so the stamp
+// reflects the day the page was served rather than the day the wording changed.
+//
+// The real publication date of the current wording lives in the same element, as
+// data-legal-version="YYYY-MM-DD", and as the static text inside the element (which is what
+// visitors without JavaScript and crawlers see). Update both, plus legal-changelog.md, in the
+// same commit whenever the policy text changes.
 (() => {
   const targets = document.querySelectorAll('[data-legal-date]');
   if (!targets.length) return;
