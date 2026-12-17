@@ -134,3 +134,19 @@ The Privacy Policy was rebuilt on a DPDP Act 2023 / DPDP Rules 2025 section stru
 - Axe-core 4.11.1: **zero violations** at 390 × 844, including `color-contrast`, `th-has-data-cells`, `scope-attr-valid` and `scrollable-region-focusable`.
 - Dark theme: table head, cells and contents box use the dark surface and border tokens.
 - Not covered: spoken screen-reader output, which remains open as described above. Google Fonts failed intermittently (status 0) in isolated local loads; the page falls back to Arial, Impact and monospace.
+
+### Policy set review — 17 December 2026, final
+
+Five policy pages were reviewed at 1440 and 390 CSS pixels, in light and dark themes: Privacy Policy, Terms of Use, Cookie Policy, Refund / Cancellation Policy and Delete your account or data.
+
+| Page | Date line | Contents links resolve | Footer links | Horizontal overflow | axe at 390 × 844 |
+| --- | --- | --- | --- | --- | --- |
+| Privacy Policy | Last updated: 17 December 2026 | 15 of 15 | 7 | None | 0 violations |
+| Terms of Use | Last updated: 17 December 2026 | 18 of 18 | 7 | None | 0 violations |
+| Cookie Policy | Last updated: 17 December 2026 | n/a (no contents list) | 7 | None | 0 violations (earlier pass) |
+| Refund / Cancellation | Last updated: 17 December 2026 | n/a (no contents list) | 7 | None | 0 violations (earlier pass) |
+| Delete your account or data | Last updated: 17 December 2026 | n/a (no contents list) | 7 | None | 0 violations |
+
+The date is injected by `legal-dates.js` into `[data-legal-date]` with an ISO `datetime` attribute; with JavaScript disabled the static “17 December 2026” remains. No policy page mentions a wallet. Dark theme renders the meta line, review banner, contents box and tables on the dark surface tokens.
+
+Anomaly noted for the deployment check: the in-app browser profile carried an analytics consent from earlier testing, so Google Analytics requests appear in these runs. That is the consent banner working as intended, not an unconsented load; a cleared profile shows the banner and no analytics script.

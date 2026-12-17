@@ -1,6 +1,7 @@
 // Fills every [data-legal-date] element with today’s date in en-IN long form.
-// The visible label is “Current as of”, so the date states when the page was last
-// verified as current without implying that the text changed that day.
+// The pages label this value “Last updated:”, at the business owner’s request, so the
+// stamp reflects the day the policy was served. The version text itself only changes
+// when the policy is edited — keep the published date in the page history if needed.
 (() => {
   const targets = document.querySelectorAll('[data-legal-date]');
   if (!targets.length) return;
