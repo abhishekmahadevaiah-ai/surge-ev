@@ -55,8 +55,14 @@ strings, and writes one line to the Pages log — no storage, no cookie, no thir
 npx wrangler pages deployment tail --project-name=surge-ev
 ```
 
-Expected statuses: `204` accepted, `405` wrong method, `415` wrong content type, `413` oversized,
-`400` unparseable.
+Measured statuses: `204` accepted for both `application/csp-report` and `application/reports+json`,
+`415` wrong content type, `413` body over 8 KB, `400` unparseable JSON, `405` for a non-POST method
+that reaches the runtime (`PUT`), and `404` for `GET`, which Pages serves as a static miss because
+only a POST handler is exported.
+
+Browsers dispatch reports from the network stack, not the page, and batch them, so an automated
+session cannot observe the delivery request even though the report is generated. Confirm arrival in
+the Pages log rather than in the browser network panel.
 
 Two Cloudflare dashboard features inject into the deployed HTML and should stay off: Web Analytics
 RUM (`static.cloudflareinsights.com`, blocked by our CSP and therefore only generating violations)
