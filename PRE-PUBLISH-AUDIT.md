@@ -264,6 +264,28 @@ The business owner answered the outstanding questions in chat and the answers we
 - **Gate extended:** the function, `_routes.json`, both reporting directives, the robots rule and the two workflow copy lines are now required, and any inline `style=` attribute on a published page fails the build. Eight negative tests — including deleting the function, the routes file, each header directive, the robots rule and each copy line — confirm every check fires.
 - **Recorded, not acted on:** the homepage makes twelve requests to `esm.sh` for the Anime.js module graph. Self-hosting fonts, Anime.js and the hero photograph remains parked by the owner's decision.
 
+### Requested zone hardening — re-checked 17 December 2026, 11:58 UTC
+
+The request was to switch off Web Analytics RUM and Email Address Obfuscation in the Cloudflare dashboard, re-run the audit, and tail the Pages log. What was and was not possible here:
+
+- **The two zone settings cannot be changed from this workspace.** The only Cloudflare credentials are the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` GitHub Actions secrets; GitHub never exposes a secret's value, no token is present in the environment, and the browser has no signed-in Cloudflare session. Both are zone-level settings, so they are not in this repository either.
+- **`npx wrangler pages deployment tail` cannot run here.** There is no Node.js, npm, npx or wrangler on this machine (`where node`, `where npm` and `where npx` return nothing), and `wrangler login` needs an interactive browser approval.
+- **Both settings are still on, proven from the edge response rather than the dashboard.** Fetching `/contact` as a browser navigation returns an inline loader for `/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=…`, `https://static.cloudflareinsights.com/beacon.min.js/vce…`, `/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js`, and two `data-cfemail` attributes.
+- **Accessibility re-run: zero axe violations on all seven published pages** — `/`, `/contact`, `/privacy-policy`, `/terms-and-conditions`, `/cookie-policy`, `/refund-cancellation-policy`, `/app-account-delete` — with axe-core 4.11.1 at 1280 × 900.
+- **CSP violations: exactly two per page, identical on all seven**, so fourteen per full crawl of the site:
+  - `cloudflare-beacon` — `https://static.cloudflareinsights.com/beacon.min.js/vce…` against `script-src-elem`.
+  - `inline-script` — the JS Detections loader, blocked as `inline` with the page itself as the source.
+- **Turning off the two requested settings will not reach zero.** Email obfuscation produces no CSP report at all, so that toggle changes what crawlers and no-JS visitors see, not the log. RUM accounts for one of the two lines. The second is the **JS Detections** loader injected by Bot Fight Mode, a third setting; its payload embeds a per-request token (`r:'a6b5c23d0b893dc5'`), so no `sha256` hash or nonce can ever allow it, and it cannot be allowlisted from `_headers`. Because `script-src-elem` already blocks it, that detection code never runs on this site, so the setting yields one violation per page view and no protection.
+- **An empty log therefore needs three settings off:** Web Analytics RUM, Email Address Obfuscation (Scrape Shield), and Bot Fight Mode (Security → Bots). Keeping Bot Fight Mode on means accepting one `inline-script` line per page view.
+- **How the log was reconstructed without wrangler.** A `ReportingObserver` on each live page captures the exact `csp-violation` bodies the browser would post, and the endpoint was confirmed to accept those bodies — 204 from the page's own origin, for both `application/csp-report` and `application/reports+json`. Delivery is dispatched by the browser network stack and batched, so no page-level instrumentation can observe the outbound request; arrival still has to be read from the Pages log. Expected lines per page view at the time of writing:
+
+```
+csp-report {"source":"https://www.surgecharging.com/contact","blocked":"https://static.cloudflareinsights.com/beacon.min.js/vce…","directive":"script-src-elem","disposition":"enforce","kind":"cloudflare-beacon"}
+csp-report {"source":"https://www.surgecharging.com/contact","blocked":"inline","directive":"script-src-elem","disposition":"enforce","kind":"inline-script"}
+```
+
+- **`kind` added to each logged line** so known edge noise is separable from anything unexpected without discarding reports.
+
 ### Outstanding risks after this change — reviewed 17 December 2026
 
 1. **Apex DNS is still broken.** Rechecked today: `http(s)://surgecharging.com/` returns `getaddrinfo ENOTFOUND` (no A/AAAA records), while `https://www.surgecharging.com/` returns 200 and `http://www.` 301s to https. The four apex-to-www rules in `_redirects` can never fire because the host does not resolve. Fix by attaching `surgecharging.com` as a custom domain on the Pages project, or adding an ALIAS/A record plus a redirect rule. Highest-impact open item.
@@ -276,5 +298,6 @@ The business owner answered the outstanding questions in chat and the answers we
 8. **CSP reporting.** Resolved 17 December 2026: `report-uri` and `report-to` with a `Reporting-Endpoints` header, received by the Pages Function at `/api/csp-report`. It immediately explains three violations that were already firing on every page: the blocked Cloudflare beacon, an edge-injected inline script, and the hero's inline style attribute.
 9. **Manual assistive-technology testing is outstanding** (Narrator, NVDA, JAWS, VoiceOver). Real 200% and 400% browser zoom has been verified on this release. Automated axe results are not a conformance claim.
 10. **No external Indian counsel review.** The wording is published on the owner's chat approval, recorded in `legal-changelog.md`.
+11. **Three Cloudflare zone settings are owned outside this repository:** Web Analytics RUM, Email Address Obfuscation and Bot Fight Mode. All three are on, and together they inject the beacon, the obfuscated address and the JS Detections loader. None can be changed by a deploy; each needs the dashboard or a zone-scoped API token.
 
 Earlier statements in this document that no registered office had been supplied, or that the policy pages still display draft-review notices, are superseded by the sections dated 17 December 2026.

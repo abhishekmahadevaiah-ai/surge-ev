@@ -26,16 +26,31 @@ const stripQuery = (value) => {
   }
 };
 
+// Neither of the two injections this site currently triggers can be fixed from
+// the repository: the Web Analytics beacon and the JS Detections loader are both
+// added by the edge after our HTML leaves origin, and the loader carries a
+// per-request token, so no hash or nonce can ever allow it. Labelling them keeps
+// the log readable without hiding anything: turn them off in the Cloudflare zone
+// and these lines stop appearing on their own.
+const kindOf = (blocked, directive) => {
+  if (blocked.startsWith('https://static.cloudflareinsights.com/')) return 'cloudflare-beacon';
+  if (blocked === 'inline' && directive.startsWith('script-src')) return 'inline-script';
+  return 'other';
+};
+
 const summarise = (payload) => {
   const report = Array.isArray(payload)
     ? payload[0]?.body
     : payload['csp-report'] || payload.body || payload;
   if (!report || typeof report !== 'object') return null;
+  const blocked = stripQuery(report['blocked-uri'] || report.blockedURL);
+  const directive = report['violated-directive'] || report.effectiveDirective || '';
   return {
     source: stripQuery(report['document-uri'] || report.documentURL),
-    blocked: stripQuery(report['blocked-uri'] || report.blockedURL),
-    directive: report['violated-directive'] || report.effectiveDirective || '',
+    blocked,
+    directive,
     disposition: report.disposition || 'enforce',
+    kind: kindOf(blocked, directive),
   };
 };
 

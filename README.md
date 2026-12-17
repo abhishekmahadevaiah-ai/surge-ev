@@ -55,6 +55,10 @@ strings, and writes one line to the Pages log — no storage, no cookie, no thir
 npx wrangler pages deployment tail --project-name=surge-ev
 ```
 
+Each line ends with a `kind`: `cloudflare-beacon` and `inline-script` are injected by the Cloudflare
+zone after our HTML leaves origin and can only be removed in the dashboard, while `other` is
+anything that came from this repository. Values are in [PRE-PUBLISH-AUDIT.md](./PRE-PUBLISH-AUDIT.md).
+
 Measured statuses: `204` accepted for both `application/csp-report` and `application/reports+json`,
 `415` wrong content type, `413` body over 8 KB, `400` unparseable JSON, `405` for a non-POST method
 that reaches the runtime (`PUT`), and `404` for `GET`, which Pages serves as a static miss because
